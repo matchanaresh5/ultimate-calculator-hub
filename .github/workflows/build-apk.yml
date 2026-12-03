@@ -7,7 +7,7 @@ on:
 
 jobs:
   build:
-    name: Build Android APK with EAS
+    name: Build Android APK with Gradle
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -16,18 +16,20 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 18
-
-      - name: Setup Expo
-        uses: expo/expo-github-action@v8
-        with:
-          expo-version: latest
-          eas-version: latest
-          token: ${{ secrets.EXPO_TOKEN }}
-          package-manager: npm  # Fixed: Added this line to use npm instead of yarn
+          node-version: 20
 
       - name: Install dependencies
         run: npm install
 
-      - name: Build APK on EAS
-        run: eas build --platform android --profile preview --non-interactive
+      - name: Prebuild Android project
+        run: npx expo prebuild --platform android
+
+      - name: Build APK with Gradle
+        working-directory: android
+        run: ./gradlew assembleRelease
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
