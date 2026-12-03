@@ -21,28 +21,5 @@
   },
   "devDependencies": {
     "@babel/core": "^7.20.0"
-  },
-  "expo": {
-    "name": "Ultimate Calculator Hub",
-    "slug": "ultimate-calculator-hub",
-    "version": "1.0.0",
-    "orientation": "portrait",
-    "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
-    "splash": {
-      "image": "./assets/splash.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
-    },
-    "android": {
-      "package": "com.calculatorhub.ultimate",
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
-      }
-    },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    }
   }
 }
